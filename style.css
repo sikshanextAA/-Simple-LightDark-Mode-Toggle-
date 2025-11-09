@@ -1,0 +1,93 @@
+/* --- 1. CSS Variables for Theming --- */
+:root {
+    /* Light Mode Variables */
+    --background-color: #f0f2f5;
+    --text-color: #1c1e21;
+    --card-background: #ffffff;
+    --button-background: #1877f2;
+    --button-text: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --icon-color: #4b4f56;
+    --transition-speed: 0.3s;
+}
+
+/* We use a data-attribute on the body to toggle themes */
+[data-theme="dark"] {
+    /* Dark Mode Variables */
+    --background-color: #121212;
+    --text-color: #e4e6eb;
+    --card-background: #1e1e1e;
+    --button-background: #3a3b3c;
+    --button-text: #e4e6eb;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --icon-color: #b0b3b8;
+}
+
+/* --- 2. General Styles --- */
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.content {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    max-width: 500px;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.sample-button {
+    background-color: var(--button-background);
+    color: var(--button-text);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* --- 3. The Theme Toggle Button --- */
+.theme-toggle-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--card-background);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: all var(--transition-speed) ease;
+}
+
+.theme-toggle-button:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle-button svg {
+    color: var(--icon-color);
+    transition: color var(--transition-speed) ease;
+}
+
+/* Logic to show the correct icon based on the theme */
+.icon-moon { display: none; }
+.icon-sun { display: block; }
+
+[data-theme="dark"] .icon-moon { display: block; }
+[data-theme="dark"] .icon-sun { display: none; }
